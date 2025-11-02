@@ -16,6 +16,19 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 6
 
+function graduation () {
+    let cumLaude = 0;
+    for (i = 0; i < grades.length; i++) {
+        if (grades[i] > 7.9) {
+            cumLaude += 1;
+        }
+    }
+    return cumLaude;
+}
+
+console.log(graduation());
+
+
 
 /*  1b: Omschrijven tot een herbruikbare functie   */
 // Schrijf een functie genaamd cumLaude, die een array van cijfers verwacht (zoals grades) en het aantal Cum laude studenten teruggeeft. Gebruik hiervoor jouw antwoord van 1a.
@@ -27,6 +40,20 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // cumLaude([6, 4, 5]) geeft 0
 // cumLaude([8, 9, 4, 6, 10]) geeft 3
 
+
+function cumLaude(grades){
+    let cumLaude = 0;
+    for (i = 0; i < grades.length; i++) {
+        if (grades[i] > 7.9) {
+            cumLaude += 1;
+        }
+    }
+    return cumLaude;
+}
+
+console.log(cumLaude(grades));
+console.log(cumLaude([6, 4, 5]));
+console.log(cumLaude([8, 9, 4, 6, 10]));
 
 
 
@@ -43,6 +70,18 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // ---- Verwachte uitkomst: 6.642857142857143
 
 
+function average () {
+    let sumGrades = 0;
+    for (i = 0; i < grades.length; i++) {
+        sumGrades += grades[i];
+    }
+    return sumGrades / grades.length;
+}
+
+console.log(average(grades));
+
+
+
 /* 2b: Omschrijven tot een herbruikbare functie */
 // Schrijf een functie genaamd averageGrade, die een array van cijfers verwacht (zoals grades) en het gemiddelde cijfer teruggeeft. Gebruik hiervoor jouw antwoord van 2a.
 // Zorg ervoor dat jouw functie ook werkt als we een andere array willen checken, zoals bijvoorbeeld: [6, 4, 5] of [8, 9, 4, 6, 10].
@@ -53,11 +92,26 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // averageGrade([6, 4, 5]) geeft 5
 // averageGrade([8, 9, 4, 6, 10]) geeft 7.4
 
+function averageGrade (array) {
+    let sumGrades = 0;
+    for (i = 0; i < array.length; i++) {
+        sumGrades += array[i];
+    }
+    return sumGrades / array.length;
+}
+
+console.log(averageGrade(grades));
+console.log(averageGrade([6, 4, 5]));
+console.log(averageGrade([8, 9, 4, 6, 10]));
+
 
 /* 2c: Afronden op twee decimalen */
 // Zorg ervoor dat het gemiddelde cijfer dat wordt teruggegeven uit de functie netjes wordt afgerond op twee decimalen.
 // Tip: Google is your best friend!
 
+
+const averageTwoDecimals = averageGrade(grades).toFixed(2);
+console.log(averageTwoDecimals)
 
 
 
@@ -72,6 +126,19 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 9
 
+function highestGrades () {
+    let highestGrade = 0;
+    let newGrade= 0;
+    for (i = 0; i < grades.length; i++) {
+        newGrade = grades[i];
+        if (newGrade > highestGrade) {
+            highestGrade = newGrade;
+        }
+    }
+    return highestGrade;
+}
+console.log(highestGrades(grades));
+
 
 /* 3b: Omschrijven tot een herbruikbare functie */
 // Schrijf een functie genaamd highestGrade, die een array van cijfers verwacht (zoals grades) en het hoogste cijfer teruggeeft. Gebruik hiervoor jouw antwoord van 3a.
@@ -82,3 +149,20 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // highestGrade(grades) geeft 9
 // highestGrade([6, 4, 5]) geeft 6
 // highestGrade([8, 9, 4, 6, 10]) geeft 10
+
+
+function highestGradesParameter (array) {
+    let highestGrade = 0;
+    let newGrade= 0;
+    for (i = 0; i < array.length; i++) {
+        newGrade = array[i];
+        if (newGrade > highestGrade) {
+            highestGrade = newGrade;
+        }
+    }
+    return highestGrade;
+}
+
+console.log(highestGradesParameter(grades));
+console.log(highestGradesParameter([6, 4, 5]));
+console.log(highestGradesParameter([8, 9, 4, 6, 10]));
